@@ -36,7 +36,6 @@ CREATE TABLE IF NOT EXISTS Administrator (
     Password VARCHAR(255) NOT NULL
 );
 
--- Default admin account — password will be re-set by setup_accounts.py
--- Placeholder value here; setup_accounts.py overwrites it with a hash.
+
 INSERT IGNORE INTO Administrator (Username, Password)
 VALUES ('admin', 'placeholder');
