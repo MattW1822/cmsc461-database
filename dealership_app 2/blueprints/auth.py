@@ -222,3 +222,48 @@ def logout():
     session.clear()
     flash("You have been logged out.", "success")
     return redirect(url_for('auth.login'))
+
+# ------------------------------------------------------------------
+# Register Employee acount
+# ------------------------------------------------------------------
+
+
+@auth_bp.route('/register', methods=['GET', 'POST'])
+def register():
+    # Handle the form submission
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        job = request.form['job']
+        department = request.form['department']
+        
+        # 1. Hash the password using a secure algorithm (pbkdf2:sha256 by default)
+        hashed_password = generate_password_hash(password)
+        
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        
+        try:
+            # 2. Insert the new user into the MySQL database
+            cursor.execute(
+                "INSERT INTO EmployeeAccount (username, password, DepartmentID ,Job) VALUES (%s, %s, %s, %s)",
+                (username, hashed_password, department, job)
+            )
+            # 3. Commit the transaction (required to save INSERT/UPDATE/DELETE changes)
+            conn.commit()
+            
+            # Redirect the user to the login page after successful registration
+            flash("You have been successfully registered.", "success")
+            return redirect(url_for('auth.login'))
+            
+        except mysql.connector.IntegrityError:
+            # This catches the error if the username already exists due to the UNIQUE constraint
+            return "That username is already taken. Please choose another."
+            
+        finally:
+            # Always close your connections, even if an error occurs
+            cursor.close()
+            conn.close()
+
+    # If it's a GET request (just visiting the page), show the registration form
+    return render_template('register.html')
