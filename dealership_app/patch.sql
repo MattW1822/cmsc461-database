@@ -28,8 +28,7 @@ ALTER TABLE FinancialTransactions MODIFY TransactionID INT NOT NULL AUTO_INCREME
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- -------------------------------------------------------------
--- Administrator table (separate from EmployeeAccount so that
--- admins are not tied to any department)
+-- Administrator table 
 -- -------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS Administrator (
     AdminID  INT PRIMARY KEY AUTO_INCREMENT,
