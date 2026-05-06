@@ -37,7 +37,7 @@ dealership/
 
 PREREQUISITES
 -------------
-- Python 3.x in PATH  (miniconda recommended)
+- Python 3.x in PATH 
 - MySQL running in Docker on port 3306:
     docker run --name mysql-dealership -e MYSQL_ROOT_PASSWORD=my-secret-pw -p 3306:3306 -d mysql:8
 
@@ -45,7 +45,7 @@ PREREQUISITES
     pip install Flask mysql-connector-python werkzeug
 
 
-DATABASE SETUP (run in order)
+DATABASE SETUP
 ------------------------------
 1. Import the schema:
        mysql -u root -pmy-secret-pw < createDDL.sql
@@ -91,19 +91,6 @@ Sales (Div 1)  : Dashboard, Customers, Vehicles, Sales, Reports
 Service (Div 2): Dashboard, Customers, Vehicles, Service, Reports
 Finance (Div 3): Dashboard, Customers, Vehicles, Loans, Accounting, Reports
 All roles      : Customers, Vehicles, Reports always visible
+Customer       : vehicles, services
 
 
-FUNCTIONAL REQUIREMENTS COVERAGE
----------------------------------
-FR 1  User Auth         /  (login), /logout
-FR 2  Org Structure     /admin/divisions, /admin/employees
-FR 3  Customer Mgmt     /customers, /customers/new, /customers/<id>/edit
-FR 4  Vehicle Mgmt      /vehicles, /vehicles/new, /vehicles/<id>/edit
-FR 5  Sales Mgmt        /sales, /sales/new  (auto-updates vehicle status)
-FR 6  Service Mgmt      /service, /service/new, /service/<id>/edit
-FR 7  Loan Mgmt         /loans, /loans/new, /loans/<id>/payment
-FR 8  Accounting        /accounting
-FR 9  Reports           /reports/sales, /reports/service,
-                        /reports/loans, /reports/accounting
-FR 10 Search/Query      Search bars on customers, vehicles, sales, service
-FR 11 Data Integrity    Enforced by DB constraints (see createDDL.sql)
